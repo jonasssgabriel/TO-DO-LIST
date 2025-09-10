@@ -1,19 +1,31 @@
+import React from 'react';
 import type { Task } from '../types/Task';
 import TodoItem from './TodoItem';
+import { List, Typography } from '@mui/material';
 
 interface TodoListProps {
   tasks: Task[];
   toggleTask: (id: number) => void;
+  removeTask: (id: number) => void;
 }
 
-export default function TodoList({ tasks, toggleTask }: TodoListProps) {
-  if (tasks.length === 0) return <p>Nenhuma tarefa adicionada ainda.</p>;
+const TodoList: React.FC<TodoListProps> = ({ tasks, toggleTask, removeTask }) => {
+  if (tasks.length === 0) {
+    return <Typography variant="subtitle1">Nenhuma tarefa adicionada ainda.</Typography>;
+  }
 
   return (
-    <ul>
-      {tasks.map(task => (
-        <TodoItem key={task.id} task={task} toggleTask={toggleTask} />
+    <List>
+      {tasks.map((task) => (
+        <TodoItem
+          key={task.id}
+          task={task}
+          toggleTask={toggleTask}
+          removeTask={removeTask}
+        />
       ))}
-    </ul>
+    </List>
   );
-}
+};
+
+export default TodoList;
