@@ -1,7 +1,7 @@
 import React from 'react';
-import type { Task } from '../types/Task';
 import TodoItem from './TodoItem';
-import { List, Typography } from '@mui/material';
+import type { Task } from '../types/Task';
+import { Typography } from '@mui/material';
 
 interface TodoListProps {
   tasks: Task[];
@@ -11,12 +11,16 @@ interface TodoListProps {
 
 const TodoList: React.FC<TodoListProps> = ({ tasks, toggleTask, removeTask }) => {
   if (tasks.length === 0) {
-    return <Typography variant="subtitle1">Nenhuma tarefa adicionada ainda.</Typography>;
+    return (
+      <Typography sx={{ color: '#ffffff', textAlign: 'center', mt: 2 }}>
+        Nenhuma tarefa adicionada ainda.
+      </Typography>
+    );
   }
 
   return (
-    <List>
-      {tasks.map((task) => (
+    <>
+      {tasks.map(task => (
         <TodoItem
           key={task.id}
           task={task}
@@ -24,7 +28,7 @@ const TodoList: React.FC<TodoListProps> = ({ tasks, toggleTask, removeTask }) =>
           removeTask={removeTask}
         />
       ))}
-    </List>
+    </>
   );
 };
 

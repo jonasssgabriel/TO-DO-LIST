@@ -18,12 +18,11 @@ const TodoItem: React.FC<TodoItemProps> = ({ task, toggleTask, removeTask }) => 
         justifyContent: 'space-between',
         p: 1.5,
         mb: 1.5,
-        backgroundColor: '#1a1a1a',
+        backgroundColor: '#000000', // fundo preto total
         borderRadius: 3,
-        border: '1px solid #333',
         transition: '0.2s',
-        '&:hover': { boxShadow: '0 0 8px rgba(100,110,255,0.3)', transform: 'scale(1.01)' },
-        color: '#ffffff' // garante texto branco
+        '&:hover': { boxShadow: '0 0 8px rgba(100,110,255,0.5)', transform: 'scale(1.01)' },
+        color: '#ffffff',
       }}
     >
       <Checkbox
@@ -35,7 +34,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ task, toggleTask, removeTask }) => 
         primary={task.text}
         sx={{
           ml: 1,
-          color: '#ffffff',
+          color: '#ffffff', // texto branco
           textDecoration: task.completed ? 'line-through' : 'none'
         }}
       />

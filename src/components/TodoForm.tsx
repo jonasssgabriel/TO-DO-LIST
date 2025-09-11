@@ -25,7 +25,19 @@ const TodoForm: React.FC<TodoFormProps> = ({ addTask }) => {
           fullWidth
           value={text}
           onChange={(e) => setText(e.target.value)}
-          sx={{ backgroundColor: '#fff', borderRadius: 1 }}
+          InputProps={{
+            style: { color: '#ffffff' }, // texto branco
+          }}
+          InputLabelProps={{
+            style: { color: '#ffffff' }, // label branca
+          }}
+          placeholder="Digite aqui..."
+          sx={{ 
+            backgroundColor: '#000000', 
+            borderRadius: 1,
+            '& .MuiOutlinedInput-notchedOutline': { borderColor: '#646cff' },
+            '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#646cff' },
+          }}
         />
         <Button type="submit" variant="contained" color="primary" sx={{ px: 4 }}>
           Adicionar

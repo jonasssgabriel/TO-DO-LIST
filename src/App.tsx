@@ -30,10 +30,9 @@ const App: React.FC = () => {
         sx={{
           p: 5,
           borderRadius: 4,
-          boxShadow: '0 4px 10px rgba(100,100,100,0.5)',
-          backgroundColor: '#1a1a1a',
-          border: '1px solid #333',
-          color: '#ffffff', // garante que todo texto dentro da janela seja branco
+          boxShadow: '0 4px 10px rgba(0,0,0,0.7)',
+          backgroundColor: '#000000', // fundo totalmente preto
+          color: '#ffffff',
         }}
       >
         <Typography
@@ -41,7 +40,7 @@ const App: React.FC = () => {
           gutterBottom
           textAlign="center"
           fontWeight={700}
-          sx={{ mb: 2 }}
+          sx={{ mb: 2, color: '#ffffff' }}
         >
           To-Do-List
         </Typography>
@@ -56,7 +55,7 @@ const App: React.FC = () => {
             sx={{
               borderColor: '#646cff',
               color: '#ffffff',
-              '&:hover': { backgroundColor: '#2a2a2a', borderColor: '#646cff' }
+              '&:hover': { backgroundColor: '#000000', borderColor: '#646cff' }
             }}
           >
             Meu GitHub
@@ -67,7 +66,7 @@ const App: React.FC = () => {
 
         {tasks.length > 0 && (
           <Box sx={{ mb: 3 }}>
-            <Typography variant="subtitle2" color="#ffffff">
+            <Typography variant="subtitle2" sx={{ color: '#ffffff' }}>
               Progresso: {Math.round(completedPercentage)}%
             </Typography>
             <LinearProgress
@@ -76,7 +75,7 @@ const App: React.FC = () => {
               sx={{
                 height: 10,
                 borderRadius: 5,
-                backgroundColor: '#333',
+                backgroundColor: '#000000',
                 '& .MuiLinearProgress-bar': { backgroundColor: '#646cff' },
               }}
             />
